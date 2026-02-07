@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>装柜计算 MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>集装箱装柜计算 MVP</h1>
+        <p>快速判断是否可装下，并生成基础装柜方案。</p>
+      </div>
+      <button id="resetBtn" class="ghost-button">重置</button>
+    </header>
+
+    <main class="app-main">
+      <section class="panel">
+        <h2>1. 选择集装箱规格</h2>
+        <label class="field">
+          <span>集装箱类型</span>
+          <select id="containerPreset">
+            <option value="20GP">20GP (标准柜)</option>
+            <option value="40GP">40GP (标准柜)</option>
+            <option value="40HC">40HC (高柜)</option>
+            <option value="45HC">45HC (超高柜)</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+
+        <div class="grid-3">
+          <label class="field">
+            <span>内长 (cm)</span>
+            <input id="containerLength" type="number" min="1" />
+          </label>
+          <label class="field">
+            <span>内宽 (cm)</span>
+            <input id="containerWidth" type="number" min="1" />
+          </label>
+          <label class="field">
+            <span>内高 (cm)</span>
+            <input id="containerHeight" type="number" min="1" />
+          </label>
+        </div>
+        <label class="field">
+          <span>最大载重 (kg，选填)</span>
+          <input id="containerPayload" type="number" min="0" placeholder="例如：28000" />
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>2. 录入货物规格</h2>
+          <button id="addCargoBtn" class="primary-button">新增货物</button>
+        </div>
+        <div class="table">
+          <div class="table-row table-header">
+            <div>货物名称</div>
+            <div>长 (cm)</div>
+            <div>宽 (cm)</div>
+            <div>高 (cm)</div>
+            <div>重量 (kg)</div>
+            <div>数量</div>
+            <div>可旋转</div>
+            <div>可堆叠</div>
+            <div>操作</div>
+          </div>
+          <div id="cargoRows"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3. 计算结果与装柜方案</h2>
+        <div class="actions">
+          <button id="calculateBtn" class="primary-button">开始计算</button>
+        </div>
+        <div id="resultSummary" class="result-summary"></div>
+        <div class="plan-layout">
+          <div>
+            <h3>装柜方案摘要</h3>
+            <div id="planDetails" class="plan-details"></div>
+          </div>
+          <div>
+            <h3>顶视装载示意 (单层)</h3>
+            <div id="layoutGrid" class="layout-grid"></div>
+            <p class="layout-note">示意图仅展示最优货物的单层摆放密度。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>提示：此 MVP 采用启发式算法估算装载能力，适合快速评估与方案草拟。</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
